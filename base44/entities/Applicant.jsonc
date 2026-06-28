@@ -1,0 +1,76 @@
+{
+  "name": "Applicant",
+  "type": "object",
+  "properties": {
+    "job_posting_id": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "resume_url": {
+      "type": "string"
+    },
+    "cover_letter": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "New",
+        "Reviewing",
+        "Phone Screen",
+        "Interview",
+        "Offer",
+        "Hired",
+        "Rejected"
+      ],
+      "default": "New"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "Indeed",
+        "LinkedIn",
+        "Walk-In",
+        "Referral",
+        "Website",
+        "Other"
+      ],
+      "default": "Other"
+    },
+    "rating": {
+      "type": "number",
+      "description": "1-5 stars"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "interview_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "applied_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name",
+    "email",
+    "job_title"
+  ]
+}

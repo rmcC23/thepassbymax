@@ -1,0 +1,45 @@
+{
+  "name": "SchedulePeriod",
+  "properties": {
+    "published_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "published_by": {
+      "description": "User id who published this period",
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "published",
+        "locked",
+        "archived"
+      ],
+      "type": "string"
+    },
+    "total_hours": {
+      "description": "Denormalized rollup cache, summarizing child Shift/ShiftAssignment data",
+      "type": "number"
+    },
+    "total_labor_cost": {
+      "description": "Denormalized rollup cache, summarizing child Shift/ShiftAssignment data",
+      "type": "number"
+    },
+    "venue_id": {
+      "description": "FK to Venue",
+      "type": "string"
+    },
+    "week_start": {
+      "description": "Monday of the period week",
+      "format": "date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "venue_id",
+    "week_start"
+  ],
+  "type": "object"
+}

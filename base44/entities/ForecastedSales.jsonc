@@ -1,0 +1,59 @@
+{
+  "name": "ForecastedSales",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "week_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "forecast_total": {
+      "type": "number",
+      "description": "Total forecasted sales for the day"
+    },
+    "forecast_food": {
+      "type": "number"
+    },
+    "forecast_beverage": {
+      "type": "number"
+    },
+    "forecast_covers": {
+      "type": "number",
+      "description": "Expected guest count"
+    },
+    "forecast_method": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "ai_generated",
+        "historical_average",
+        "imported"
+      ],
+      "default": "manual"
+    },
+    "confidence_pct": {
+      "type": "number",
+      "description": "AI confidence 0-100"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "location_id",
+    "date",
+    "forecast_total"
+  ]
+}

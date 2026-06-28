@@ -1,0 +1,51 @@
+{
+  "name": "DailySales",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "food_sales": {
+      "type": "number"
+    },
+    "beverage_sales": {
+      "type": "number"
+    },
+    "liquor_sales": {
+      "type": "number"
+    },
+    "other_sales": {
+      "type": "number"
+    },
+    "total_sales": {
+      "type": "number"
+    },
+    "covers": {
+      "type": "number",
+      "description": "Number of guests served"
+    },
+    "avg_check": {
+      "type": "number"
+    },
+    "cash_tips": {
+      "type": "number"
+    },
+    "credit_tips": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "total_sales"
+  ]
+}

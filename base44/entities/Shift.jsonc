@@ -1,0 +1,66 @@
+{
+  "name": "Shift",
+  "properties": {
+    "break_minutes": {
+      "default": 30,
+      "description": "Unpaid break duration for this demand slot, independent of who fills it",
+      "type": "number"
+    },
+    "color": {
+      "type": "string"
+    },
+    "date": {
+      "format": "date",
+      "type": "string"
+    },
+    "department_id": {
+      "description": "FK to Department",
+      "type": "string"
+    },
+    "end_time": {
+      "description": "HH:MM",
+      "type": "string"
+    },
+    "min_staff": {
+      "description": "Optional override of Position.min_staff_per_shift for this specific shift",
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "position_id": {
+      "description": "FK to Position",
+      "type": "string"
+    },
+    "schedule_period_id": {
+      "description": "FK to SchedulePeriod",
+      "type": "string"
+    },
+    "start_time": {
+      "description": "HH:MM",
+      "type": "string"
+    },
+    "status": {
+      "default": "open",
+      "enum": [
+        "open",
+        "filled",
+        "cancelled"
+      ],
+      "type": "string"
+    },
+    "template_id": {
+      "description": "FK to ShiftTemplate -- which template generated this demand slot, if any",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schedule_period_id",
+    "date",
+    "start_time",
+    "end_time",
+    "department_id",
+    "position_id"
+  ],
+  "type": "object"
+}

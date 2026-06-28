@@ -1,0 +1,92 @@
+{
+  "name": "UserCompanyMembership",
+  "properties": {
+    "company_id": {
+      "description": "FK to Company",
+      "type": "string"
+    },
+    "expires_at": {
+      "description": "Optional time-bound access, e.g. for consultants",
+      "format": "date-time",
+      "type": "string"
+    },
+    "granted_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "granted_by": {
+      "description": "User id who created this membership",
+      "type": "string"
+    },
+    "location_ids": {
+      "description": "FK to Venue[] - venues accessible within this company",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "location_permissions": {
+      "items": {
+        "properties": {
+          "can_manage": {
+            "type": "boolean"
+          },
+          "can_schedule": {
+            "type": "boolean"
+          },
+          "can_view": {
+            "type": "boolean"
+          },
+          "can_view_financials": {
+            "type": "boolean"
+          },
+          "location_id": {
+            "type": "string"
+          },
+          "location_name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "primary_location_id": {
+      "description": "FK to Venue - default venue context within this company",
+      "type": "string"
+    },
+    "revoked_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "revoked_by": {
+      "type": "string"
+    },
+    "role_id": {
+      "description": "Built-in role key (code-defined) or FK to CustomRole.id for this company",
+      "type": "string"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "active",
+        "revoked"
+      ],
+      "type": "string"
+    },
+    "user_id": {
+      "description": "FK to User",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "company_id",
+    "status"
+  ],
+  "type": "object"
+}

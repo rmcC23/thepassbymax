@@ -1,0 +1,41 @@
+{
+  "name": "UserSecurity",
+  "properties": {
+    "deactivated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "deactivated_by": {
+      "type": "string"
+    },
+    "deactivation_reason": {
+      "type": "string"
+    },
+    "invitation_accepted_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "invited_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "invited_by": {
+      "type": "string"
+    },
+    "last_login_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "last_login_ip": {
+      "type": "string"
+    },
+    "user_id": {
+      "description": "FK to User, one-to-one",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "type": "object"
+}

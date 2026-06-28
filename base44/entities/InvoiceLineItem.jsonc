@@ -1,0 +1,50 @@
+{
+  "name": "InvoiceLineItem",
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string",
+      "description": "Reference to the parent invoice"
+    },
+    "invoice_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the invoice (copied from parent for easy querying)"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Vendor name (copied from parent)"
+    },
+    "cost_type": {
+      "type": "string",
+      "enum": [
+        "Food",
+        "Liquor"
+      ],
+      "default": "Food"
+    },
+    "item_name": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "description": "e.g. case, lb, each, bottle"
+    },
+    "unit_price": {
+      "type": "number"
+    },
+    "line_total": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "item_name",
+    "unit_price"
+  ]
+}

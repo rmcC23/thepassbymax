@@ -1,0 +1,88 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "recipient_id": {
+      "type": "string",
+      "description": "User ID of recipient"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string",
+      "description": "Location this notification belongs to (null = all)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "schedule_change",
+        "task_reminder",
+        "checklist_overdue",
+        "training_due",
+        "approval_needed",
+        "announcement",
+        "manager_message",
+        "ai_recommendation"
+      ],
+      "default": "announcement"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "action_url": {
+      "type": "string",
+      "description": "In-app route to navigate to"
+    },
+    "action_label": {
+      "type": "string"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "read_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "sender_id": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "related_entity_type": {
+      "type": "string",
+      "description": "e.g. ScheduleShift, ChecklistRun, SOP"
+    },
+    "related_entity_id": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "recipient_id",
+    "type",
+    "title"
+  ]
+}

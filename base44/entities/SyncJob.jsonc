@@ -1,0 +1,64 @@
+{
+  "name": "SyncJob",
+  "properties": {
+    "completed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "inbound",
+        "outbound"
+      ],
+      "type": "string"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "integration_id": {
+      "description": "FK to Integration",
+      "type": "string"
+    },
+    "job_type": {
+      "description": "What was synced, e.g. employee_roster, sales_data, payroll_export",
+      "type": "string"
+    },
+    "records_failed": {
+      "default": 0,
+      "type": "number"
+    },
+    "records_processed": {
+      "default": 0,
+      "type": "number"
+    },
+    "started_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "status": {
+      "default": "queued",
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "triggered_by": {
+      "default": "schedule",
+      "enum": [
+        "schedule",
+        "manual",
+        "webhook"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "integration_id",
+    "direction",
+    "job_type"
+  ],
+  "type": "object"
+}

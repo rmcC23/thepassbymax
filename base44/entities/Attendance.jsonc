@@ -1,0 +1,117 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "shift_id": {
+      "type": "string",
+      "description": "Linked ScheduleShift ID"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "scheduled_start": {
+      "type": "string"
+    },
+    "scheduled_end": {
+      "type": "string"
+    },
+    "clock_in": {
+      "type": "string"
+    },
+    "clock_out": {
+      "type": "string"
+    },
+    "clock_in_method": {
+      "type": "string",
+      "enum": [
+        "mobile_app",
+        "tablet_kiosk",
+        "manager_entry",
+        "pin"
+      ],
+      "default": "mobile_app"
+    },
+    "clock_in_lat": {
+      "type": "number"
+    },
+    "clock_in_lng": {
+      "type": "number"
+    },
+    "clock_out_lat": {
+      "type": "number"
+    },
+    "clock_out_lng": {
+      "type": "number"
+    },
+    "clock_in_ip": {
+      "type": "string"
+    },
+    "clock_out_ip": {
+      "type": "string"
+    },
+    "hours_scheduled": {
+      "type": "number"
+    },
+    "hours_worked": {
+      "type": "number"
+    },
+    "minutes_late": {
+      "type": "number"
+    },
+    "overtime_hours": {
+      "type": "number",
+      "default": 0
+    },
+    "hourly_rate": {
+      "type": "number"
+    },
+    "total_pay": {
+      "type": "number"
+    },
+    "break_minutes": {
+      "type": "number",
+      "default": 0
+    },
+    "attendance_status": {
+      "type": "string",
+      "enum": [
+        "on_time",
+        "late",
+        "early_leave",
+        "no_show",
+        "excused",
+        "incomplete"
+      ],
+      "default": "incomplete"
+    },
+    "is_edited": {
+      "type": "boolean",
+      "default": false
+    },
+    "edited_by": {
+      "type": "string"
+    },
+    "edited_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_id",
+    "date",
+    "location_id"
+  ]
+}

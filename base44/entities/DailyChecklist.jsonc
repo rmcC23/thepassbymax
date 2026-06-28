@@ -1,0 +1,71 @@
+{
+  "name": "DailyChecklist",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Opening",
+        "Closing",
+        "Mid-Shift",
+        "Weekly"
+      ]
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "FOH",
+        "BOH",
+        "Bar",
+        "Management",
+        "All"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "completed_by": {
+            "type": "string"
+          },
+          "completed_at": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed_by": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "In Progress",
+        "Complete"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "date"
+  ]
+}

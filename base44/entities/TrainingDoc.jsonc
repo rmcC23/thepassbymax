@@ -1,0 +1,54 @@
+{
+  "name": "TrainingDoc",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "SOP",
+        "Food Safety",
+        "Service Standards",
+        "Bar Training",
+        "Kitchen Training",
+        "HR Policy",
+        "Emergency Procedures",
+        "Other"
+      ]
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "FOH",
+        "BOH",
+        "Bar",
+        "Management",
+        "All"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "is_required": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

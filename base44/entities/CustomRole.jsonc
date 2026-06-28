@@ -1,0 +1,56 @@
+{
+  "name": "CustomRole",
+  "properties": {
+    "company_id": {
+      "description": "FK to Company - this role only exists within this company",
+      "type": "string"
+    },
+    "name": {
+      "description": "e.g. Regional Trainer",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "global",
+        "department"
+      ],
+      "default": "department",
+      "type": "string"
+    },
+    "department_code": {
+      "description": "BOH/FOH/BAR - required if scope=department, null if global",
+      "type": "string"
+    },
+    "granted_permission_keys": {
+      "description": "References to code-defined Permission catalog keys",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ai_delegated_permission_keys": {
+      "description": "Subset of granted_permission_keys that Max may exercise autonomously on behalf of holders of this role",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "permission_schema_version": {
+      "description": "Which version of the code-defined Permission catalog this role was authored against",
+      "type": "number"
+    },
+    "is_active": {
+      "default": true,
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "name",
+    "scope"
+  ],
+  "type": "object"
+}

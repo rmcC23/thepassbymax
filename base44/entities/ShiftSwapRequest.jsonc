@@ -1,0 +1,80 @@
+{
+  "name": "ShiftSwapRequest",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string"
+    },
+    "requesting_employee_id": {
+      "type": "string"
+    },
+    "requesting_employee_name": {
+      "type": "string"
+    },
+    "shift_id": {
+      "type": "string",
+      "description": "ScheduleShift ID being given away"
+    },
+    "shift_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "shift_start": {
+      "type": "string"
+    },
+    "shift_end": {
+      "type": "string"
+    },
+    "covering_employee_id": {
+      "type": "string",
+      "description": "Who will cover \u2014 null if open request"
+    },
+    "covering_employee_name": {
+      "type": "string"
+    },
+    "covering_shift_id": {
+      "type": "string",
+      "description": "Their shift if a true swap (optional)"
+    },
+    "swap_type": {
+      "type": "string",
+      "enum": [
+        "give_away",
+        "swap"
+      ],
+      "default": "give_away"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_cover",
+        "pending_approval",
+        "approved",
+        "denied",
+        "cancelled"
+      ],
+      "default": "pending_cover"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_by_name": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "requesting_employee_id",
+    "shift_id",
+    "shift_date"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ShiftOverrideLog",
+  "type": "object",
+  "properties": {
+    "shift_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "override_type": {
+      "type": "string",
+      "enum": [
+        "availability_conflict",
+        "pto_conflict",
+        "duplicate_shift",
+        "published_edit"
+      ],
+      "description": "Type of constraint that was overridden"
+    },
+    "override_reason": {
+      "type": "string",
+      "description": "Manager-provided reason for override"
+    },
+    "overridden_by": {
+      "type": "string",
+      "description": "Manager name who approved override"
+    },
+    "conflict_detail": {
+      "type": "string",
+      "description": "Details of what was overridden"
+    },
+    "previous_value": {
+      "type": "string",
+      "description": "For published edits: previous state as JSON"
+    }
+  },
+  "required": [
+    "shift_id",
+    "employee_name",
+    "date",
+    "override_type",
+    "override_reason"
+  ]
+}

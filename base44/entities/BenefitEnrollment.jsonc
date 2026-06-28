@@ -1,0 +1,48 @@
+{
+  "name": "BenefitEnrollment",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "benefit_plan_id": {
+      "type": "string"
+    },
+    "benefit_plan_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "Enrolled",
+        "Waived",
+        "Terminated"
+      ]
+    },
+    "enrollment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_name",
+    "benefit_plan_name"
+  ]
+}

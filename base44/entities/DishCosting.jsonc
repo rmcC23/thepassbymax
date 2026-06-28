@@ -1,0 +1,52 @@
+{
+  "name": "DishCosting",
+  "type": "object",
+  "properties": {
+    "dish_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Appetizer",
+        "Main Course",
+        "Dessert",
+        "Soup",
+        "Salad",
+        "Side Dish",
+        "Beverage",
+        "Other"
+      ]
+    },
+    "servings": {
+      "type": "number"
+    },
+    "ingredients": {
+      "type": "string"
+    },
+    "total_cost": {
+      "type": "number"
+    },
+    "cost_per_serving": {
+      "type": "number"
+    },
+    "suggested_price": {
+      "type": "number"
+    },
+    "food_cost_pct": {
+      "type": "number"
+    },
+    "ai_breakdown": {
+      "type": "string"
+    },
+    "ai_prep_list": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "dish_name"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "CostSheetEntry",
+  "type": "object",
+  "properties": {
+    "week_start": {
+      "type": "string",
+      "format": "date",
+      "description": "Monday of the work week"
+    },
+    "week_end": {
+      "type": "string",
+      "format": "date",
+      "description": "Sunday of the work week"
+    },
+    "week_label": {
+      "type": "string"
+    },
+    "budget_id": {
+      "type": "string",
+      "description": "Reference to CostSheetBudget"
+    },
+    "revenue": {
+      "type": "number"
+    },
+    "line_values": {
+      "type": "array",
+      "description": "Actual dollar values per line item",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line_id": {
+            "type": "string"
+          },
+          "line_name": {
+            "type": "string"
+          },
+          "actual_amount": {
+            "type": "number"
+          },
+          "auto_populated": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_finalized": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "week_start"
+  ]
+}

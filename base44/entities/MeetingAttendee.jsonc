@@ -1,0 +1,66 @@
+{
+  "name": "MeetingAttendee",
+  "type": "object",
+  "properties": {
+    "meeting_id": {
+      "type": "string"
+    },
+    "meeting_title": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_role": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "rsvp_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "declined",
+        "tentative"
+      ],
+      "default": "pending"
+    },
+    "attended": {
+      "type": "boolean",
+      "default": false
+    },
+    "checked_in_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checked_out_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "minutes_present": {
+      "type": "number"
+    },
+    "invited_by": {
+      "type": "string"
+    },
+    "is_host": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "meeting_id",
+    "user_name"
+  ]
+}

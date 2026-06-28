@@ -1,0 +1,40 @@
+{
+  "name": "ScheduleTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template name (e.g., 'Opening Shift', 'Closing Shift')"
+    },
+    "role": {
+      "type": "string",
+      "description": "Position / role for this template"
+    },
+    "day_of_week": {
+      "type": "string",
+      "description": "Day of week (0=Sunday, 6=Saturday)"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Shift start time (HH:MM)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Shift end time (HH:MM)"
+    },
+    "hourly_rate": {
+      "type": "number",
+      "description": "Hourly rate for this position"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes or instructions"
+    }
+  },
+  "required": [
+    "name",
+    "day_of_week",
+    "start_time",
+    "end_time"
+  ]
+}

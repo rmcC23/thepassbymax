@@ -1,0 +1,33 @@
+{
+  "name": "StaffAvailability",
+  "type": "object",
+  "properties": {
+    "employee_name": {
+      "type": "string",
+      "description": "Name of the employee"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of availability"
+    },
+    "available": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the employee is available on this date"
+    },
+    "unavailable_reason": {
+      "type": "string",
+      "description": "Reason if unavailable (vacation, school, etc.)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes or preferences"
+    }
+  },
+  "required": [
+    "employee_name",
+    "date",
+    "available"
+  ]
+}

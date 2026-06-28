@@ -1,0 +1,88 @@
+{
+  "name": "VendorRecommendation",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "switch_vendor",
+        "order_quantity",
+        "contract",
+        "consolidate"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string",
+      "description": "JSON string with raw logic/data Max used to make the recommendation"
+    },
+    "monthly_savings": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "dismissed"
+      ],
+      "default": "pending"
+    },
+    "vendor_names": {
+      "type": "string",
+      "description": "Comma-separated vendor names involved"
+    },
+    "ingredient_id": {
+      "type": "string"
+    },
+    "ingredient_name": {
+      "type": "string"
+    },
+    "old_price": {
+      "type": "number"
+    },
+    "new_price": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "price_change_pct": {
+      "type": "number",
+      "description": "% change from 30-day average"
+    },
+    "affected_dish_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of dishes impacted by this price change"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dismissed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "summary",
+    "status"
+  ]
+}

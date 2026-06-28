@@ -1,0 +1,62 @@
+{
+  "name": "EmployeeAvailability",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "availability_type": {
+      "type": "string",
+      "enum": [
+        "recurring",
+        "date_specific"
+      ],
+      "default": "recurring"
+    },
+    "day_of_week": {
+      "type": "number",
+      "description": "0=Sun, 6=Sat \u2014 used for recurring availability"
+    },
+    "specific_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Used for date_specific type \u2014 overrides recurring"
+    },
+    "available": {
+      "type": "boolean",
+      "default": true
+    },
+    "preferred_start": {
+      "type": "string",
+      "description": "HH:MM preferred start"
+    },
+    "preferred_end": {
+      "type": "string",
+      "description": "HH:MM preferred end"
+    },
+    "max_hours": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_until": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "employee_id",
+    "availability_type"
+  ]
+}

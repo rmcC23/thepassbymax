@@ -1,0 +1,38 @@
+{
+  "name": "OtherExpense",
+  "type": "object",
+  "properties": {
+    "month_key": {
+      "type": "string",
+      "description": "YYYY-MM"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Rent",
+        "Utilities",
+        "Insurance",
+        "Marketing",
+        "Repairs & Maintenance",
+        "Linen & Laundry",
+        "Credit Card Fees",
+        "Professional Fees",
+        "Other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "month_key",
+    "category",
+    "amount"
+  ]
+}

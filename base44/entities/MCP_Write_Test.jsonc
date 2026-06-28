@@ -1,0 +1,11 @@
+{
+  "name": "MCP_Write_Test",
+  "type": "object",
+  "properties": {
+    "test_field": {
+      "type": "string",
+      "description": "Temporary validation field, no production meaning"
+    }
+  },
+  "required": []
+}

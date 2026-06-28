@@ -1,0 +1,87 @@
+{
+  "name": "Recipe",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cuisine": {
+      "type": "string",
+      "enum": [
+        "Italian",
+        "French",
+        "Mexican",
+        "Japanese",
+        "Indian",
+        "Thai",
+        "American",
+        "Mediterranean",
+        "Chinese",
+        "Korean",
+        "Other"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Appetizer",
+        "Main Course",
+        "Dessert",
+        "Soup",
+        "Salad",
+        "Side Dish",
+        "Breakfast",
+        "Beverage",
+        "Snack"
+      ]
+    },
+    "prep_time_minutes": {
+      "type": "number"
+    },
+    "cook_time_minutes": {
+      "type": "number"
+    },
+    "servings": {
+      "type": "number"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Expert"
+      ]
+    },
+    "ingredients_list": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "estimated_cost": {
+      "type": "number"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "is_ai_generated": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

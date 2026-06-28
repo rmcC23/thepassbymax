@@ -1,0 +1,66 @@
+{
+  "name": "AllergenMatrix",
+  "type": "object",
+  "properties": {
+    "dish_name": {
+      "type": "string"
+    },
+    "menu_section": {
+      "type": "string"
+    },
+    "gluten": {
+      "type": "boolean"
+    },
+    "dairy": {
+      "type": "boolean"
+    },
+    "eggs": {
+      "type": "boolean"
+    },
+    "peanuts": {
+      "type": "boolean"
+    },
+    "tree_nuts": {
+      "type": "boolean"
+    },
+    "soy": {
+      "type": "boolean"
+    },
+    "fish": {
+      "type": "boolean"
+    },
+    "shellfish": {
+      "type": "boolean"
+    },
+    "sesame": {
+      "type": "boolean"
+    },
+    "mustard": {
+      "type": "boolean"
+    },
+    "sulfites": {
+      "type": "boolean"
+    },
+    "is_vegan": {
+      "type": "boolean"
+    },
+    "is_vegetarian": {
+      "type": "boolean"
+    },
+    "is_gluten_free": {
+      "type": "boolean"
+    },
+    "can_modify": {
+      "type": "boolean"
+    },
+    "modification_notes": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "dish_name"
+  ]
+}

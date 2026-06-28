@@ -1,0 +1,38 @@
+{
+  "name": "IntegrationMapping",
+  "properties": {
+    "external_value": {
+      "description": "The provider's value, e.g. a POS category name",
+      "type": "string"
+    },
+    "integration_id": {
+      "description": "FK to Integration",
+      "type": "string"
+    },
+    "internal_entity_id": {
+      "description": "FK to the internal entity record (polymorphic)",
+      "type": "string"
+    },
+    "internal_entity_type": {
+      "description": "Which Pass entity this maps to, e.g. Department, Position",
+      "type": "string"
+    },
+    "is_active": {
+      "default": true,
+      "type": "boolean"
+    },
+    "mapping_type": {
+      "description": "What kind of value is being mapped, e.g. department_category, tax_code, pay_type",
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "integration_id",
+    "mapping_type",
+    "external_value"
+  ],
+  "type": "object"
+}

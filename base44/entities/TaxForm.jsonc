@@ -1,0 +1,77 @@
+{
+  "name": "TaxForm",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "form_type": {
+      "type": "string",
+      "enum": [
+        "W-4 Federal",
+        "State Income Tax",
+        "Local Tax",
+        "I-9",
+        "Direct Deposit",
+        "Other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "Submitted",
+        "Approved",
+        "Needs Revision"
+      ]
+    },
+    "filing_status": {
+      "type": "string",
+      "enum": [
+        "Single",
+        "Married Filing Jointly",
+        "Married Filing Separately",
+        "Head of Household",
+        "Qualifying Widow(er)"
+      ]
+    },
+    "allowances": {
+      "type": "number"
+    },
+    "additional_withholding": {
+      "type": "number"
+    },
+    "exempt": {
+      "type": "boolean"
+    },
+    "state": {
+      "type": "string"
+    },
+    "locality": {
+      "type": "string"
+    },
+    "submitted_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_name",
+    "form_type"
+  ]
+}

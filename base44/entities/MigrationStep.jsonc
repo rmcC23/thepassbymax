@@ -1,0 +1,80 @@
+{
+  "name": "MigrationStep",
+  "properties": {
+    "checkpoint_cursor": {
+      "description": "Last successfully processed source record id, used as a query optimization to resume faster. Never required for correctness -- the MigrationCrosswalk idempotency check is the correctness guarantee on its own.",
+      "type": "string"
+    },
+    "completed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "dry_run_summary": {
+      "description": "What WOULD have happened, populated only when mode=dry_run. No production writes occur for a dry_run.",
+      "type": "object"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "framework_version": {
+      "description": "Version of the migration framework itself (MigrationStep/MigrationCrosswalk/MigrationLog/MigrationLock/MigrationSnapshot procedures) in effect for this attempt. Must never be modified after the migration begins.",
+      "type": "string"
+    },
+    "migration_version": {
+      "description": "Version of this specific step's migration algorithm/field-mapping logic. Must never be modified after the migration begins.",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "dry_run",
+        "execute",
+        "rollback"
+      ],
+      "type": "string"
+    },
+    "records_failed": {
+      "default": 0,
+      "type": "number"
+    },
+    "records_processed": {
+      "default": 0,
+      "type": "number"
+    },
+    "records_scanned": {
+      "default": 0,
+      "type": "number"
+    },
+    "records_skipped": {
+      "default": 0,
+      "description": "Records skipped because a non-voided MigrationCrosswalk entry already existed for them under this step_key",
+      "type": "number"
+    },
+    "started_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "failed",
+        "rolled_back"
+      ],
+      "type": "string"
+    },
+    "step_key": {
+      "description": "Stable identifier for which migration step this run belongs to, e.g. step_2_scheduleshift_migration. Multiple MigrationStep rows may share a step_key across separate attempts/resumes.",
+      "type": "string"
+    },
+    "triggered_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "step_key",
+    "mode"
+  ],
+  "type": "object"
+}

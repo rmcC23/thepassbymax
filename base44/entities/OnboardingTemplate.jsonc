@@ -1,0 +1,75 @@
+{
+  "name": "OnboardingTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "resource_url": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "requires_signature": {
+            "type": "boolean"
+          },
+          "signature_text": {
+            "type": "string"
+          },
+          "quiz_questions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "quiz_pass_score": {
+            "type": "number"
+          },
+          "due_days_after_hire": {
+            "type": "number"
+          },
+          "order": {
+            "type": "number"
+          },
+          "is_required": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

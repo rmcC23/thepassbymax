@@ -1,0 +1,50 @@
+{
+  "name": "TimeEntry",
+  "type": "object",
+  "properties": {
+    "employee_name": {
+      "type": "string"
+    },
+    "employee_id": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "clock_in": {
+      "type": "string"
+    },
+    "clock_out": {
+      "type": "string"
+    },
+    "hours_worked": {
+      "type": "number"
+    },
+    "hourly_rate": {
+      "type": "number"
+    },
+    "schedule_id": {
+      "type": "string"
+    },
+    "clock_in_ip": {
+      "type": "string"
+    },
+    "clock_out_ip": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_edited": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "employee_name",
+    "date"
+  ]
+}

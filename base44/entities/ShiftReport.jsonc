@@ -1,0 +1,209 @@
+{
+  "name": "ShiftReport",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "shift": {
+      "type": "string",
+      "enum": [
+        "AM",
+        "PM",
+        "overnight",
+        "full_day"
+      ],
+      "default": "PM"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "manager_id": {
+      "type": "string"
+    },
+    "manager_name": {
+      "type": "string"
+    },
+    "shift_start": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "shift_end": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "total_sales": {
+      "type": "number"
+    },
+    "food_sales": {
+      "type": "number"
+    },
+    "beverage_sales": {
+      "type": "number"
+    },
+    "liquor_sales": {
+      "type": "number"
+    },
+    "covers": {
+      "type": "number"
+    },
+    "avg_check": {
+      "type": "number"
+    },
+    "vs_budget": {
+      "type": "number",
+      "description": "$ difference from target"
+    },
+    "labor_cost": {
+      "type": "number"
+    },
+    "labor_pct": {
+      "type": "number"
+    },
+    "staff_scheduled": {
+      "type": "number"
+    },
+    "staff_actual": {
+      "type": "number"
+    },
+    "no_shows": {
+      "type": "number",
+      "default": 0
+    },
+    "call_outs": {
+      "type": "number",
+      "default": 0
+    },
+    "overtime_employees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks_completed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks_missed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checklists_completed": {
+      "type": "number",
+      "default": 0
+    },
+    "checklists_total": {
+      "type": "number",
+      "default": 0
+    },
+    "guest_incidents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "guest_count_estimate": {
+      "type": "number"
+    },
+    "complaints": {
+      "type": "number",
+      "default": 0
+    },
+    "compliments": {
+      "type": "number",
+      "default": 0
+    },
+    "equipment_issues": {
+      "type": "string"
+    },
+    "maintenance_items": {
+      "type": "string"
+    },
+    "inventory_notes": {
+      "type": "string"
+    },
+    "waste_notes": {
+      "type": "string"
+    },
+    "staff_performance_notes": {
+      "type": "string"
+    },
+    "staffing_issues": {
+      "type": "string"
+    },
+    "training_observations": {
+      "type": "string"
+    },
+    "manager_notes": {
+      "type": "string"
+    },
+    "handoff_notes": {
+      "type": "string",
+      "description": "Notes specifically for next manager"
+    },
+    "followup_items": {
+      "type": "string"
+    },
+    "priority_for_next_shift": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "critical"
+      ],
+      "default": "normal"
+    },
+    "ai_summary": {
+      "type": "string",
+      "description": "Max-generated shift summary"
+    },
+    "overall_rating": {
+      "type": "number",
+      "description": "1\u20135 how the shift went overall"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "sent"
+      ],
+      "default": "draft"
+    },
+    "sent_to_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "date",
+    "shift",
+    "manager_name"
+  ]
+}

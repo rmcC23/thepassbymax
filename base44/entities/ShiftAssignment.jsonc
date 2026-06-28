@@ -1,0 +1,62 @@
+{
+  "name": "ShiftAssignment",
+  "properties": {
+    "assigned_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "assigned_by": {
+      "description": "User id who made the assignment",
+      "type": "string"
+    },
+    "assignment_status": {
+      "default": "assigned",
+      "enum": [
+        "pending_bid",
+        "assigned",
+        "confirmed",
+        "swapped_out",
+        "no_show",
+        "completed"
+      ],
+      "type": "string"
+    },
+    "confirmed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "employee_id": {
+      "description": "FK to Employee",
+      "type": "string"
+    },
+    "hourly_rate": {
+      "description": "Snapshot of the rate at assignment time, so a later pay rate change does not silently rewrite historical payroll",
+      "type": "number"
+    },
+    "notification_sent": {
+      "default": false,
+      "description": "Whether the assigned employee has been notified of this assignment",
+      "type": "boolean"
+    },
+    "shift_id": {
+      "description": "FK to Shift",
+      "type": "string"
+    },
+    "source": {
+      "default": "manager",
+      "enum": [
+        "manager",
+        "marketplace",
+        "bid",
+        "swap"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "shift_id",
+    "employee_id",
+    "assignment_status"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Integration",
+  "properties": {
+    "company_id": {
+      "description": "FK to Company",
+      "type": "string"
+    },
+    "venue_id": {
+      "description": "FK to Venue - null if company-wide (e.g. accounting), set if venue-specific (e.g. POS)",
+      "type": "string"
+    },
+    "provider_key": {
+      "description": "Code-defined provider identifier, e.g. toast, square, gusto, quickbooks",
+      "type": "string"
+    },
+    "provider_type": {
+      "enum": [
+        "pos",
+        "payroll",
+        "accounting",
+        "scheduling",
+        "inventory",
+        "reservations",
+        "delivery",
+        "hr",
+        "marketing",
+        "payment_processing",
+        "voice_ai",
+        "calendar",
+        "email",
+        "sms",
+        "other"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "connected",
+        "error",
+        "disconnected"
+      ],
+      "type": "string"
+    },
+    "config": {
+      "description": "Provider-specific configuration, key-value",
+      "type": "object"
+    },
+    "credential_id": {
+      "description": "FK to Credential",
+      "type": "string"
+    },
+    "connected_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "connected_by": {
+      "description": "User id who established the connection",
+      "type": "string"
+    },
+    "last_synced_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "last_sync_error": {
+      "type": "string"
+    },
+    "is_active": {
+      "default": true,
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "provider_key",
+    "provider_type"
+  ],
+  "type": "object"
+}

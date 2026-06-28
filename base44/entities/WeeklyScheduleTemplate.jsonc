@@ -1,0 +1,114 @@
+{
+  "name": "WeeklyScheduleTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template name, e.g. Summer Schedule, Holiday Schedule"
+    },
+    "description": {
+      "type": "string"
+    },
+    "season": {
+      "type": "string",
+      "enum": [
+        "spring",
+        "summer",
+        "fall",
+        "winter",
+        "year_round",
+        "custom"
+      ],
+      "default": "year_round"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "e.g. ['high_volume', 'wedding_season', 'holiday']"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "shifts": {
+      "type": "array",
+      "description": "Array of shift definitions for this weekly template",
+      "items": {
+        "type": "object",
+        "properties": {
+          "day_of_week": {
+            "type": "number",
+            "description": "0=Sun, 6=Sat"
+          },
+          "position_name": {
+            "type": "string"
+          },
+          "start_time": {
+            "type": "string"
+          },
+          "end_time": {
+            "type": "string"
+          },
+          "min_staff": {
+            "type": "number"
+          },
+          "hourly_rate": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "total_weekly_hours": {
+      "type": "number"
+    },
+    "estimated_weekly_cost": {
+      "type": "number"
+    },
+    "target_revenue_range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    },
+    "avg_covers": {
+      "type": "number",
+      "description": "Average weekly covers this template is designed for"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "last_applied_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "times_applied": {
+      "type": "number",
+      "default": 0
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

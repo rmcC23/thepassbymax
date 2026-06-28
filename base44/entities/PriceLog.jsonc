@@ -1,0 +1,39 @@
+{
+  "name": "PriceLog",
+  "type": "object",
+  "properties": {
+    "ingredient_id": {
+      "type": "string",
+      "description": "Linked Ingredient ID"
+    },
+    "ingredient_name": {
+      "type": "string"
+    },
+    "vendor_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cost_per_unit": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string",
+      "description": "Optional: link to source invoice"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ingredient_id",
+    "vendor_name",
+    "date",
+    "cost_per_unit"
+  ]
+}

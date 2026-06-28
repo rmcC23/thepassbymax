@@ -1,0 +1,71 @@
+{
+  "name": "PermissionParityLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "FK to User being checked"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Denormalized for readability"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "FK to Company the check was scoped to"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Denormalized for readability"
+    },
+    "check_type": {
+      "type": "string",
+      "enum": [
+        "company_access",
+        "location_access",
+        "manager_venue_boundary",
+        "employee_schedule_isolation",
+        "temporary_assignment_expiry",
+        "owner_cross_venue_grant",
+        "duplicate_membership",
+        "other"
+      ],
+      "description": "Which validation check produced this entry, matching the Phase B validation suite"
+    },
+    "legacy_result": {
+      "type": "string",
+      "description": "What the legacy field-based permission check (User.permissions/location_permissions, Employee.cross_location_permissions) would have returned"
+    },
+    "canonical_result": {
+      "type": "string",
+      "description": "What UserCompanyMembership (canonical) returned"
+    },
+    "match": {
+      "type": "boolean",
+      "description": "Whether legacy_result and canonical_result agreed"
+    },
+    "permission_mode": {
+      "type": "string",
+      "enum": [
+        "legacy",
+        "dual",
+        "new"
+      ],
+      "default": "dual",
+      "description": "Compatibility mode active when this check ran"
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "company_id",
+    "check_type",
+    "detected_at"
+  ]
+}

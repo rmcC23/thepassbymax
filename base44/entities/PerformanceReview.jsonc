@@ -1,0 +1,73 @@
+{
+  "name": "PerformanceReview",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_period": {
+      "type": "string"
+    },
+    "reviewer_name": {
+      "type": "string"
+    },
+    "punctuality": {
+      "type": "number",
+      "description": "1-5 rating"
+    },
+    "teamwork": {
+      "type": "number"
+    },
+    "quality_of_work": {
+      "type": "number"
+    },
+    "guest_satisfaction": {
+      "type": "number"
+    },
+    "initiative": {
+      "type": "number"
+    },
+    "overall_rating": {
+      "type": "number"
+    },
+    "strengths": {
+      "type": "string"
+    },
+    "areas_for_improvement": {
+      "type": "string"
+    },
+    "goals": {
+      "type": "string"
+    },
+    "wage_recommendation": {
+      "type": "string",
+      "enum": [
+        "No Change",
+        "Merit Increase",
+        "Promotion",
+        "PIP",
+        "Termination Recommended"
+      ]
+    },
+    "employee_signature": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_name",
+    "review_date"
+  ]
+}

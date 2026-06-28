@@ -1,0 +1,55 @@
+{
+  "name": "BenefitPlan",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Health Insurance",
+        "Dental",
+        "Vision",
+        "Life Insurance",
+        "401k",
+        "FSA",
+        "HSA",
+        "PTO",
+        "Meal Allowance",
+        "Other"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "employee_cost_monthly": {
+      "type": "number"
+    },
+    "employer_cost_monthly": {
+      "type": "number"
+    },
+    "eligibility": {
+      "type": "string",
+      "enum": [
+        "All Employees",
+        "Full-Time Only",
+        "Part-Time Only",
+        "Management Only"
+      ]
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "details_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "SchedulingParityLog",
+  "type": "object",
+  "properties": {
+    "week_start": {
+      "type": "string",
+      "format": "date",
+      "description": "The week being compared"
+    },
+    "check_type": {
+      "type": "string",
+      "enum": [
+        "record_missing",
+        "record_extra",
+        "field_mismatch",
+        "count_mismatch",
+        "aggregate_mismatch"
+      ],
+      "description": "Category of parity failure"
+    },
+    "source_shift_id": {
+      "type": "string",
+      "description": "ScheduleShift id involved (null for aggregate checks)"
+    },
+    "field_name": {
+      "type": "string",
+      "description": "The field that mismatched (null for missing/extra record checks)"
+    },
+    "legacy_value": {
+      "type": "string",
+      "description": "Value from ScheduleShift (legacy architecture)"
+    },
+    "new_value": {
+      "type": "string",
+      "description": "Value from Shift+ShiftAssignment+SchedulePeriod (new architecture)"
+    },
+    "aggregate_label": {
+      "type": "string",
+      "description": "Human-readable label for aggregate checks e.g. 'Week total hours', 'Dept Kitchen hours'"
+    },
+    "employee_name": {
+      "type": "string",
+      "description": "Employee name for context (if available)"
+    },
+    "shift_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Shift date for context (if available)"
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "migration_mode": {
+      "type": "string",
+      "description": "Migration mode active when mismatch was detected"
+    }
+  },
+  "required": [
+    "week_start",
+    "check_type",
+    "detected_at"
+  ]
+}

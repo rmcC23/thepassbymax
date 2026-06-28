@@ -1,0 +1,47 @@
+{
+  "name": "BanquetReport",
+  "type": "object",
+  "properties": {
+    "event_title": {
+      "type": "string"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "event_location": {
+      "type": "string"
+    },
+    "guest_count": {
+      "type": "number"
+    },
+    "total_sales": {
+      "type": "number",
+      "description": "Total revenue collected for the event"
+    },
+    "food_cost": {
+      "type": "number",
+      "description": "Total food & beverage cost for the event"
+    },
+    "staff_hours": {
+      "type": "number",
+      "description": "Total staff hours worked"
+    },
+    "avg_hourly_rate": {
+      "type": "number",
+      "description": "Average hourly rate paid to staff"
+    },
+    "other_costs": {
+      "type": "number",
+      "description": "Misc costs (linens, rentals, etc.)"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_title",
+    "event_date",
+    "total_sales"
+  ]
+}

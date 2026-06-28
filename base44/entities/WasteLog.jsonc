@@ -1,0 +1,61 @@
+{
+  "name": "WasteLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "item_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Produce",
+        "Meat & Poultry",
+        "Seafood",
+        "Dairy",
+        "Dry Goods",
+        "Prepared Food",
+        "Beverages",
+        "Other"
+      ]
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "unit_cost": {
+      "type": "number"
+    },
+    "total_cost": {
+      "type": "number"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "Spoilage",
+        "Over-Prep",
+        "Dropped",
+        "Expired",
+        "Wrong Order",
+        "Contamination",
+        "Other"
+      ]
+    },
+    "logged_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "item_name",
+    "reason"
+  ]
+}

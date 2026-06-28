@@ -1,0 +1,146 @@
+{
+  "name": "Employee",
+  "type": "object",
+  "properties": {
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Preferred name shown on schedule"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Links to platform User entity"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "director",
+        "general_manager",
+        "kitchen_manager",
+        "foh_manager",
+        "employee"
+      ],
+      "default": "employee"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "terminated",
+        "on_leave"
+      ],
+      "default": "active"
+    },
+    "primary_location_id": {
+      "type": "string",
+      "description": "Primary Venue/Location ID"
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "All locations this employee can work at"
+    },
+    "department_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Departments the employee belongs to"
+    },
+    "position_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Positions/roles this employee can fill"
+    },
+    "primary_position_id": {
+      "type": "string"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "termination_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "default_hourly_rate": {
+      "type": "number"
+    },
+    "overtime_rate": {
+      "type": "number"
+    },
+    "max_hours_per_week": {
+      "type": "number",
+      "default": 40
+    },
+    "min_hours_per_week": {
+      "type": "number",
+      "default": 0
+    },
+    "is_full_time": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_overtime_eligible": {
+      "type": "boolean",
+      "default": true
+    },
+    "pin": {
+      "type": "string",
+      "description": "4-digit clock-in PIN"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "emergency_contact_name": {
+      "type": "string"
+    },
+    "emergency_contact_phone": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cross_location_permissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "location_id": {
+            "type": "string"
+          },
+          "can_schedule": {
+            "type": "boolean"
+          },
+          "can_manage": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name",
+    "role",
+    "status"
+  ]
+}

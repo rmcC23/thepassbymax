@@ -1,0 +1,69 @@
+{
+  "name": "MeetingNote",
+  "type": "object",
+  "properties": {
+    "meeting_id": {
+      "type": "string"
+    },
+    "meeting_title": {
+      "type": "string"
+    },
+    "note_type": {
+      "type": "string",
+      "enum": [
+        "agenda_item",
+        "general_note",
+        "decision",
+        "action_item",
+        "ai_summary"
+      ],
+      "default": "general_note"
+    },
+    "content": {
+      "type": "string",
+      "description": "Markdown content"
+    },
+    "author_id": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "action_item_assignee": {
+      "type": "string"
+    },
+    "action_item_due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "action_item_status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in_progress",
+        "done"
+      ],
+      "default": "open"
+    },
+    "action_item_priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "default": "normal"
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "meeting_id",
+    "note_type"
+  ]
+}

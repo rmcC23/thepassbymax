@@ -1,0 +1,58 @@
+{
+  "name": "TheoreticalUsage",
+  "type": "object",
+  "properties": {
+    "month_key": {
+      "type": "string",
+      "description": "YYYY-MM"
+    },
+    "item_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Produce",
+        "Meat & Poultry",
+        "Seafood",
+        "Dairy",
+        "Dry Goods",
+        "Beverages",
+        "Other"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "theoretical_usage": {
+      "type": "number",
+      "description": "Expected usage based on recipes and sales"
+    },
+    "actual_usage": {
+      "type": "number",
+      "description": "Actual usage based on inventory counts"
+    },
+    "theoretical_cost": {
+      "type": "number"
+    },
+    "actual_cost": {
+      "type": "number"
+    },
+    "variance_units": {
+      "type": "number"
+    },
+    "variance_cost": {
+      "type": "number"
+    },
+    "variance_pct": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "month_key",
+    "item_name"
+  ]
+}

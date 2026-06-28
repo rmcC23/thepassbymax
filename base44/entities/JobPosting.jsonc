@@ -1,0 +1,79 @@
+{
+  "name": "JobPosting",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "FOH",
+        "BOH",
+        "Bar",
+        "Management",
+        "Catering",
+        "Other"
+      ]
+    },
+    "location": {
+      "type": "string"
+    },
+    "employment_type": {
+      "type": "string",
+      "enum": [
+        "Full-Time",
+        "Part-Time",
+        "Seasonal",
+        "On-Call"
+      ],
+      "default": "Full-Time"
+    },
+    "pay_range_min": {
+      "type": "number"
+    },
+    "pay_range_max": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Active",
+        "Paused",
+        "Closed"
+      ],
+      "default": "Draft"
+    },
+    "posted_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "closing_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "auto_post_indeed": {
+      "type": "boolean",
+      "default": false
+    },
+    "auto_post_linkedin": {
+      "type": "boolean",
+      "default": false
+    },
+    "applicant_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "department"
+  ]
+}

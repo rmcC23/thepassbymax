@@ -1,0 +1,63 @@
+{
+  "name": "AITask",
+  "properties": {
+    "company_id": {
+      "description": "FK to Company",
+      "type": "string"
+    },
+    "completed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "initiated_by": {
+      "description": "User id, or 'system' if automatically triggered",
+      "type": "string"
+    },
+    "input_context": {
+      "description": "What Max was given to work from",
+      "type": "object"
+    },
+    "output_summary": {
+      "description": "Human-readable result",
+      "type": "string"
+    },
+    "related_insight_ids": {
+      "description": "AIInsight records produced by this task",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "started_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "status": {
+      "default": "queued",
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "type": "string"
+    },
+    "task_type": {
+      "description": "e.g. draft_weekly_schedule, reconcile_invoices",
+      "type": "string"
+    },
+    "venue_id": {
+      "description": "FK to Venue, optional",
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "task_type"
+  ],
+  "type": "object"
+}

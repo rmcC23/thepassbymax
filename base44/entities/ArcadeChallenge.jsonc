@@ -1,0 +1,38 @@
+{
+  "name": "ArcadeChallenge",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "question": {
+      "type": "string"
+    },
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "correct_index": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string"
+    },
+    "xp_reward": {
+      "type": "number",
+      "default": 50
+    },
+    "explanation": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "question",
+    "choices",
+    "correct_index"
+  ]
+}

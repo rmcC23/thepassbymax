@@ -1,0 +1,56 @@
+{
+  "name": "Venue",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "venue_type": {
+      "type": "string",
+      "enum": [
+        "Restaurant",
+        "Bar",
+        "Cafe",
+        "Food Truck",
+        "Catering",
+        "Hotel",
+        "Event Venue",
+        "Other"
+      ]
+    },
+    "manager_name": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "allowed_wifi_ip": {
+      "type": "string",
+      "description": "Public IP address of the business WiFi. Employees must be on this IP to clock in."
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

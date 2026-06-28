@@ -1,0 +1,63 @@
+{
+  "name": "TipPool",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "shift": {
+      "type": "string",
+      "enum": [
+        "Lunch",
+        "Dinner",
+        "Brunch",
+        "Late Night",
+        "Full Day"
+      ]
+    },
+    "total_tips": {
+      "type": "number"
+    },
+    "distribution_method": {
+      "type": "string",
+      "enum": [
+        "Hours Worked",
+        "Points",
+        "Equal Split",
+        "Custom"
+      ]
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "employee_name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "points": {
+            "type": "number"
+          },
+          "tip_amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "shift",
+    "total_tips"
+  ]
+}

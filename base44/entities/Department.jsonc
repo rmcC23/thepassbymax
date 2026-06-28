@@ -1,0 +1,45 @@
+{
+  "name": "Department",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "e.g. FOH, BOH, Bar, Management"
+    },
+    "code": {
+      "type": "string",
+      "description": "Short code e.g. FOH, BOH, BAR"
+    },
+    "location_id": {
+      "type": "string",
+      "description": "Venue/Location this dept belongs to"
+    },
+    "color": {
+      "type": "string",
+      "description": "Hex color for schedule display"
+    },
+    "labor_target_pct": {
+      "type": "number",
+      "description": "Target labor % of revenue for this dept"
+    },
+    "manager_employee_id": {
+      "type": "string",
+      "description": "Employee ID of department manager"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order on schedule"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "location_id"
+  ]
+}

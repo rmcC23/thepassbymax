@@ -1,0 +1,178 @@
+{
+  "name": "Meeting",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "agenda": {
+      "type": "string",
+      "description": "Markdown agenda"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "company",
+        "region",
+        "venue",
+        "department"
+      ],
+      "default": "venue"
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Venue IDs this meeting covers (empty = all)"
+    },
+    "location_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "department": {
+      "type": "string"
+    },
+    "organizer_id": {
+      "type": "string"
+    },
+    "organizer_name": {
+      "type": "string"
+    },
+    "organizer_role": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "director",
+        "general_manager",
+        "kitchen_manager",
+        "foh_manager",
+        "employee"
+      ]
+    },
+    "scheduled_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scheduled_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actual_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actual_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/New_York"
+    },
+    "meeting_type": {
+      "type": "string",
+      "enum": [
+        "video",
+        "in_person",
+        "hybrid",
+        "phone"
+      ],
+      "default": "video"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "daily_room_name": {
+      "type": "string"
+    },
+    "daily_room_url": {
+      "type": "string"
+    },
+    "recording_url": {
+      "type": "string"
+    },
+    "recording_available": {
+      "type": "boolean",
+      "default": false
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "template_name": {
+      "type": "string"
+    },
+    "recurrence_id": {
+      "type": "string"
+    },
+    "recurrence_label": {
+      "type": "string",
+      "description": "e.g. Weekly on Mondays"
+    },
+    "series_index": {
+      "type": "number",
+      "description": "Which occurrence in the series"
+    },
+    "invited_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Roles auto-invited (owner, director, general_manager, etc.)"
+    },
+    "invited_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attendee_count": {
+      "type": "number",
+      "default": 0
+    },
+    "present_count": {
+      "type": "number",
+      "default": 0
+    },
+    "send_reminders": {
+      "type": "boolean",
+      "default": true
+    },
+    "reminder_minutes_before": {
+      "type": "number",
+      "default": 15
+    },
+    "send_notes_after": {
+      "type": "boolean",
+      "default": true
+    },
+    "action_items_count": {
+      "type": "number",
+      "default": 0
+    },
+    "notes_summary": {
+      "type": "string",
+      "description": "AI-generated summary after meeting"
+    }
+  },
+  "required": [
+    "title",
+    "scheduled_start"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "LaborTarget",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string",
+      "description": "Null = applies to whole location"
+    },
+    "department_name": {
+      "type": "string"
+    },
+    "period_type": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "monthly",
+        "day_of_week"
+      ],
+      "default": "weekly"
+    },
+    "week_start": {
+      "type": "string",
+      "format": "date",
+      "description": "For weekly targets"
+    },
+    "month_key": {
+      "type": "string",
+      "description": "YYYY-MM for monthly targets"
+    },
+    "day_of_week": {
+      "type": "number",
+      "description": "0-6 for day_of_week targets"
+    },
+    "target_labor_pct": {
+      "type": "number",
+      "description": "Target labor as % of revenue"
+    },
+    "target_labor_dollars": {
+      "type": "number",
+      "description": "Fixed dollar target"
+    },
+    "target_hours": {
+      "type": "number"
+    },
+    "max_labor_pct": {
+      "type": "number",
+      "description": "Hard cap %"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "location_id",
+    "period_type"
+  ]
+}

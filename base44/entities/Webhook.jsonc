@@ -1,0 +1,49 @@
+{
+  "name": "Webhook",
+  "properties": {
+    "dedup_key": {
+      "description": "Provider-supplied idempotency key, used to detect duplicate delivery",
+      "type": "string"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "event_type": {
+      "description": "Provider-defined event name, e.g. order.completed, payroll.run.completed",
+      "type": "string"
+    },
+    "integration_id": {
+      "description": "FK to Integration",
+      "type": "string"
+    },
+    "payload": {
+      "description": "Raw event payload as received",
+      "type": "object"
+    },
+    "processed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "processing_status": {
+      "default": "received",
+      "enum": [
+        "received",
+        "processing",
+        "processed",
+        "failed",
+        "duplicate"
+      ],
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "integration_id",
+    "event_type",
+    "received_at"
+  ],
+  "type": "object"
+}

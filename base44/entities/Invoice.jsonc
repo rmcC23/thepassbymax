@@ -1,0 +1,107 @@
+{
+  "name": "Invoice",
+  "type": "object",
+  "properties": {
+    "vendor": {
+      "type": "string"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "invoice_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_amount": {
+      "type": "number"
+    },
+    "cost_type": {
+      "type": "string",
+      "enum": [
+        "Food",
+        "Liquor",
+        "Supplies",
+        "Equipment",
+        "Services",
+        "Utilities",
+        "Rent",
+        "Insurance",
+        "Other"
+      ],
+      "default": "Food"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Food",
+        "Beverage",
+        "Supplies",
+        "Equipment",
+        "Services",
+        "Other"
+      ]
+    },
+    "line_items": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "Approved",
+        "Scheduled",
+        "Paid",
+        "Disputed",
+        "Void"
+      ],
+      "default": "Pending"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "ACH",
+        "Check",
+        "Credit Card",
+        "Wire",
+        "Cash",
+        "Other"
+      ]
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "payment_reference": {
+      "type": "string",
+      "description": "Check number, ACH confirmation, etc."
+    },
+    "payment_account": {
+      "type": "string",
+      "description": "Bank account or card used"
+    },
+    "scheduled_payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "vendor"
+  ]
+}

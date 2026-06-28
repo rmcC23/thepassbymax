@@ -1,0 +1,54 @@
+{
+  "name": "ScheduleNote",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string"
+    },
+    "week_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Specific day note; null = week-level"
+    },
+    "note_type": {
+      "type": "string",
+      "enum": [
+        "general",
+        "event",
+        "holiday",
+        "caution",
+        "vip"
+      ],
+      "default": "general"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "visible_to_employees": {
+      "type": "boolean",
+      "default": true
+    },
+    "author_id": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "location_id",
+    "week_start",
+    "title"
+  ]
+}

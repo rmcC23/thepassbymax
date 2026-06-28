@@ -1,0 +1,221 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "director",
+        "general_manager",
+        "manager",
+        "employee"
+      ],
+      "default": "employee",
+      "description": "Role in the hierarchy"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "phone_number": {
+      "type": "string"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "termination_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "primary_location_id": {
+      "type": "string"
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "location_permissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "location_id": {
+            "type": "string"
+          },
+          "location_name": {
+            "type": "string"
+          },
+          "can_view": {
+            "type": "boolean"
+          },
+          "can_schedule": {
+            "type": "boolean"
+          },
+          "can_manage": {
+            "type": "boolean"
+          },
+          "can_view_financials": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "schedule_manage": {
+          "type": "boolean"
+        },
+        "schedule_delete": {
+          "type": "boolean"
+        },
+        "schedule_labor_targets": {
+          "type": "boolean"
+        },
+        "schedule_approve_shift_pool": {
+          "type": "boolean"
+        },
+        "employees_add": {
+          "type": "boolean"
+        },
+        "employees_edit": {
+          "type": "boolean"
+        },
+        "employees_deactivate": {
+          "type": "boolean"
+        },
+        "employees_view_wages": {
+          "type": "boolean"
+        },
+        "employees_approve_timeoff": {
+          "type": "boolean"
+        },
+        "employees_manage_roles": {
+          "type": "boolean"
+        },
+        "timeclock_manage_punches": {
+          "type": "boolean"
+        },
+        "timeclock_close_timesheets": {
+          "type": "boolean"
+        },
+        "reports_run": {
+          "type": "boolean"
+        },
+        "reports_financials": {
+          "type": "boolean"
+        },
+        "reports_tips": {
+          "type": "boolean"
+        },
+        "hiring_manage_postings": {
+          "type": "boolean"
+        },
+        "tips_create_pools": {
+          "type": "boolean"
+        },
+        "payments_process": {
+          "type": "boolean"
+        },
+        "integrations_manage": {
+          "type": "boolean"
+        },
+        "sops_manage": {
+          "type": "boolean"
+        },
+        "meetings_host": {
+          "type": "boolean"
+        },
+        "checklists_manage": {
+          "type": "boolean"
+        },
+        "vendor_manage": {
+          "type": "boolean"
+        },
+        "inventory_manage": {
+          "type": "boolean"
+        }
+      }
+    },
+    "max_avatar": {
+      "type": "string",
+      "enum": [
+        "enterprise",
+        "neo",
+        "command",
+        "vision",
+        "chef",
+        "analyst",
+        "phantom",
+        "nexus",
+        "hospitality",
+        "pulse",
+        "titan",
+        "maestro",
+        "forge"
+      ],
+      "default": "enterprise",
+      "description": "Selected Max avatar style"
+    },
+    "last_briefing_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of last Max daily briefing \u2014 fires once per day"
+    },
+    "voice_preference": {
+      "type": "string",
+      "enum": [
+        "max_core",
+        "max_executive",
+        "max_friendly",
+        "max_concierge",
+        "max_modern"
+      ],
+      "default": "max_core",
+      "description": "Selected Max TTS voice profile"
+    },
+    "voice_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether audio playback is enabled for daily briefing"
+    },
+    "deactivated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deactivated_by": {
+      "type": "string"
+    },
+    "deactivation_reason": {
+      "type": "string"
+    },
+    "last_login_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_login_ip": {
+      "type": "string"
+    },
+    "invited_by": {
+      "type": "string"
+    },
+    "invited_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "invitation_accepted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

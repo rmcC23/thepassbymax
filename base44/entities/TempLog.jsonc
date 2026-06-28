@@ -1,0 +1,71 @@
+{
+  "name": "TempLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "unit_name": {
+      "type": "string"
+    },
+    "unit_type": {
+      "type": "string",
+      "enum": [
+        "Walk-in Cooler",
+        "Walk-in Freezer",
+        "Reach-in Cooler",
+        "Reach-in Freezer",
+        "Line Cooler",
+        "Hot Hold",
+        "Other"
+      ]
+    },
+    "equipment_id": {
+      "type": "string",
+      "description": "Reference to TempEquipment record"
+    },
+    "period": {
+      "type": "string",
+      "enum": [
+        "AM",
+        "PM"
+      ],
+      "description": "AM or PM check"
+    },
+    "temperature": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "\u00b0F",
+        "\u00b0C"
+      ],
+      "default": "\u00b0F"
+    },
+    "min_safe": {
+      "type": "number"
+    },
+    "max_safe": {
+      "type": "number"
+    },
+    "is_in_range": {
+      "type": "boolean"
+    },
+    "corrective_action": {
+      "type": "string"
+    },
+    "logged_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "unit_name",
+    "temperature"
+  ]
+}

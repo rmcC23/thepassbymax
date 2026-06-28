@@ -1,0 +1,132 @@
+{
+  "name": "OnboardingTask",
+  "type": "object",
+  "properties": {
+    "employee_id": {
+      "type": "string"
+    },
+    "employee_name": {
+      "type": "string"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Documents",
+        "Training",
+        "Video",
+        "SOP",
+        "Quiz",
+        "Policy",
+        "Equipment",
+        "Orientation",
+        "Compliance",
+        "Other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "In Progress",
+        "Completed"
+      ],
+      "default": "Pending"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string"
+    },
+    "resource_url": {
+      "type": "string",
+      "description": "Link to video, SOP, or document"
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "video",
+        "document",
+        "sop",
+        "quiz",
+        "policy",
+        "none"
+      ]
+    },
+    "requires_signature": {
+      "type": "boolean",
+      "default": false
+    },
+    "signature_text": {
+      "type": "string",
+      "description": "Text the employee must acknowledge"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quiz_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "correct": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "quiz_pass_score": {
+      "type": "number",
+      "default": 80
+    },
+    "quiz_score": {
+      "type": "number"
+    },
+    "quiz_attempts": {
+      "type": "number",
+      "default": 0
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_by": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    },
+    "is_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employee_name",
+    "task"
+  ]
+}

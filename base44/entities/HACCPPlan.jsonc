@@ -1,0 +1,57 @@
+{
+  "name": "HACCPPlan",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "food_item": {
+      "type": "string"
+    },
+    "process_type": {
+      "type": "string",
+      "enum": [
+        "No Cook",
+        "Same Day",
+        "Complex"
+      ]
+    },
+    "hazards": {
+      "type": "string"
+    },
+    "critical_control_points": {
+      "type": "string"
+    },
+    "critical_limits": {
+      "type": "string"
+    },
+    "monitoring_procedures": {
+      "type": "string"
+    },
+    "corrective_actions": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "record_keeping": {
+      "type": "string"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Active",
+        "Under Review",
+        "Archived"
+      ]
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "name": "MeetingTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "operations",
+        "finance",
+        "team",
+        "training",
+        "safety",
+        "executive",
+        "custom"
+      ],
+      "default": "operations"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "company",
+        "region",
+        "venue",
+        "department"
+      ],
+      "default": "venue"
+    },
+    "default_duration_minutes": {
+      "type": "number",
+      "default": 30
+    },
+    "agenda_template": {
+      "type": "string",
+      "description": "Markdown agenda with placeholders"
+    },
+    "default_invited_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "suggested_recurrence": {
+      "type": "string",
+      "enum": [
+        "none",
+        "daily",
+        "weekly",
+        "biweekly",
+        "monthly"
+      ],
+      "default": "none"
+    },
+    "is_system": {
+      "type": "boolean",
+      "default": false,
+      "description": "Built-in template"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "use_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "MigrationCrosswalk",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "destination_entity_type": {
+      "description": "e.g. Shift, ShiftAssignment, ShiftTemplate",
+      "type": "string"
+    },
+    "destination_id": {
+      "type": "string"
+    },
+    "is_voided": {
+      "default": false,
+      "description": "Set true if this destination record was rolled back. True deletion of the destination row is not available with current tool access -- voiding the crosswalk entry is the rollback signal; the destination row itself remains present but must be treated as invalid by anything reading it.",
+      "type": "boolean"
+    },
+    "migration_step": {
+      "description": "step_key of the MigrationStep that created this mapping",
+      "type": "string"
+    },
+    "source_entity_type": {
+      "description": "e.g. ScheduleShift, Schedule, ScheduleTemplate, TimeEntry",
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "voided_at": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "migration_step",
+    "source_entity_type",
+    "source_id",
+    "destination_entity_type",
+    "destination_id"
+  ],
+  "type": "object"
+}

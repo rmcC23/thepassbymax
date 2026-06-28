@@ -1,0 +1,45 @@
+{
+  "name": "MigrationSnapshot",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "migration_step": {
+      "description": "step_key this snapshot was taken for",
+      "type": "string"
+    },
+    "migration_version": {
+      "type": "string"
+    },
+    "rollback_point": {
+      "description": "What state this snapshot represents restoring to, e.g. 'pre-step-2', 'pre-attendance-retarget'",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "description": "Identifier for the actual snapshot data, which lives outside Base44. This entity stores only metadata about it, never the snapshot content itself.",
+      "type": "string"
+    },
+    "status": {
+      "default": "active",
+      "enum": [
+        "active",
+        "used_for_rollback",
+        "expired"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "migration_step",
+    "rollback_point"
+  ],
+  "type": "object"
+}

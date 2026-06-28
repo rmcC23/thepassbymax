@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Josefin+Sans:wght@100;200;300;400&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 85% 7%;
+    --foreground: 210 60% 93%;
+    --card: 220 80% 9%;
+    --card-foreground: 210 60% 93%;
+    --popover: 220 80% 9%;
+    --popover-foreground: 210 60% 93%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 222 85% 7%;
+    --secondary: 217 70% 15%;
+    --secondary-foreground: 210 60% 93%;
+    --muted: 220 65% 13%;
+    --muted-foreground: 215 40% 55%;
+    --accent: 217 70% 18%;
+    --accent-foreground: 210 60% 93%;
+    --destructive: 345 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 60% 18%;
+    --input: 217 60% 15%;
+    --ring: 195 100% 50%;
+    --chart-1: 195 100% 50%;
+    --chart-2: 142 71% 58%;
+    --chart-3: 343 100% 65%;
+    --chart-4: 201 100% 61%;
+    --chart-5: 48 96% 56%;
+    --radius: 0.75rem;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-brand: 'Josefin Sans', sans-serif;
+    --sidebar-background: 222 85% 7%;
+    --sidebar-foreground: 210 60% 75%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 222 85% 7%;
+    --sidebar-accent: 217 70% 15%;
+    --sidebar-accent-foreground: 210 60% 93%;
+    --sidebar-border: 217 60% 15%;
+    --sidebar-ring: 195 100% 50%;
+  }
+
+  .dark {
+    --background: 222 85% 7%;
+    --foreground: 210 60% 93%;
+    --card: 220 80% 9%;
+    --card-foreground: 210 60% 93%;
+    --popover: 220 80% 9%;
+    --popover-foreground: 210 60% 93%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 222 85% 7%;
+    --secondary: 217 70% 15%;
+    --secondary-foreground: 210 60% 93%;
+    --muted: 220 65% 13%;
+    --muted-foreground: 215 40% 55%;
+    --accent: 217 70% 18%;
+    --accent-foreground: 210 60% 93%;
+    --destructive: 345 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 60% 18%;
+    --input: 217 60% 15%;
+    --ring: 195 100% 50%;
+    --chart-1: 195 100% 50%;
+    --chart-2: 142 71% 58%;
+    --chart-3: 343 100% 65%;
+    --chart-4: 201 100% 61%;
+    --chart-5: 48 96% 56%;
+    --sidebar-background: 222 85% 7%;
+    --sidebar-foreground: 210 60% 75%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 222 85% 7%;
+    --sidebar-accent: 217 70% 15%;
+    --sidebar-accent-foreground: 210 60% 93%;
+    --sidebar-border: 217 60% 15%;
+    --sidebar-ring: 195 100% 50%;
+  }
+}
+
+
+
+/* ── Avatar wrapper state animations ─────────────────────────── */
+.avatar-wrapper.idle {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.avatar-wrapper.speaking {
+  animation: pulse 1s infinite, hologramGlow 2s infinite;
+}
+
+@keyframes breathe {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hologramGlow {
+  0%   { filter: brightness(1); }
+  50%  { filter: brightness(1.4); }
+  100% { filter: brightness(1); }
+}
+
+/* ── Max Voice Avatar ─────────────────────────────────────────── */
+.avatar {
+  transition: all 0.3s ease;
+}
+
+.avatar.speaking {
+  animation: pulseGlow 0.4s infinite, floatMotion 3s infinite;
+}
+
+.avatar.thinking {
+  animation: thinkPulse 1.2s infinite;
+}
+
+.orb-avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #5cf6ff, #0066ff);
+}
+
+@keyframes pulseGlow {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes floatMotion {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes thinkPulse {
+  0%   { opacity: 1; transform: scale(1); }
+  50%  { opacity: 0.6; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+/* ── Avatar wrapper state animations ── */
+.avatar-wrapper.idle {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.avatar-wrapper.speaking {
+  animation: pulse 1s infinite, hologramGlow 2s infinite;
+}
+
+@keyframes breathe {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hologramGlow {
+  0%   { filter: brightness(1); }
+  50%  { filter: brightness(1.4); }
+  100% { filter: brightness(1); }
+}
+
+/* ── Max Avatar Animations ── */
+.avatar { transition: all 0.3s ease; }
+
+.avatar.speaking {
+  animation: pulseGlow 0.4s infinite, floatMotion 3s infinite;
+}
+
+.avatar.thinking {
+  animation: thinkPulse 1.2s infinite;
+}
+
+.orb-avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #5cf6ff, #0066ff);
+}
+
+@keyframes pulseGlow {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes floatMotion {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes thinkPulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes energyWave {
+  0%   { transform: scale(1);    opacity: 0.8; }
+  50%  { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(1);    opacity: 0.8; }
+}
+
+@keyframes energyRing {
+  0%   { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1.5);  opacity: 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* ==========================================
+   MAX COMMAND CENTER DESIGN SYSTEM
+   ========================================== */
+
+/* CSS custom props (non-Tailwind tokens) */
+:root {
+  --neon-blue:   #00cfff;
+  --neon-cyan:   #36f5ff;
+  --neon-purple: #7a5cff;
+  --success:     #00ff88;
+  --warning:     #ffb800;
+  --danger:      #ff4d6d;
+  --shadow-glow: 0 0 15px rgba(0,207,255,.35), 0 0 35px rgba(0,207,255,.15);
+}
+
+/* Page-level MAX background (applied via .max-bg class) */
+.max-bg {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0,207,255,.12), transparent 40%),
+    linear-gradient(180deg, #050816 0%, #08101d 100%);
+  min-height: 100vh;
+}
+
+/* Glass card */
+.max-card {
+  background: rgba(14, 23, 45, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow-glow);
+}
+
+/* Holographic gradient border */
+.holo-border {
+  position: relative;
+}
+.holo-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #00cfff, #36f5ff, #7a5cff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* KPI tile */
+.kpi-tile {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(0,207,255,.15);
+  border-radius: 16px;
+  transition: all .3s ease;
+}
+.kpi-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(0,207,255,.35);
+}
+
+/* Data rings */
+.data-ring {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,207,255,.12);
+  position: absolute;
+  animation: rotateRing 18s linear infinite;
+  pointer-events: none;
+}
+.data-ring-2 { animation-duration: 26s; animation-direction: reverse; width: 340px; height: 340px; border-color: rgba(122,92,255,.1); }
+.data-ring-3 { animation-duration: 12s; width: 260px; height: 260px; border-color: rgba(54,245,255,.08); }
+
+@keyframes rotateRing {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* SVG ring spin (used in OwnerHome HoloRings) */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Voice wave bars */
+.voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.voice-wave span {
+  width: 4px;
+  height: 18px;
+  background: var(--neon-cyan);
+  border-radius: 999px;
+  animation: waveBar 1s infinite ease-in-out;
+}
+.voice-wave span:nth-child(2) { animation-delay: .15s; }
+.voice-wave span:nth-child(3) { animation-delay: .30s; }
+.voice-wave span:nth-child(4) { animation-delay: .45s; }
+.voice-wave span:nth-child(5) { animation-delay: .60s; }
+
+@keyframes waveBar {
+  0%, 100% { height: 10px; }
+  50%       { height: 32px; }
+}
+
+/* MAX Orb (pure CSS fallback / decorative) */
+.max-orb {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(54,245,255,.9), rgba(0,207,255,.15));
+  box-shadow: 0 0 50px rgba(0,207,255,.55), 0 0 100px rgba(0,207,255,.25);
+  animation: orbPulse 4s ease-in-out infinite;
+}
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 50px rgba(0,207,255,.55), 0 0 100px rgba(0,207,255,.25); }
+  50%       { transform: scale(1.05); box-shadow: 0 0 70px rgba(0,207,255,.75), 0 0 130px rgba(0,207,255,.35); }
+}
+
+/* Sidebar */
+.max-sidebar {
+  width: 280px;
+  background: rgba(10,18,38,.95);
+  border-right: 1px solid rgba(0,207,255,.15);
+}
+.sidebar-item {
+  padding: 14px 18px;
+  border-radius: 12px;
+  transition: .3s;
+  cursor: pointer;
+}
+.sidebar-item:hover {
+  background: rgba(0,207,255,.12);
+}
+.sidebar-item.active {
+  background: rgba(0,207,255,.18);
+  border-left: 3px solid #00cfff;
+}
+
+/* Scrollbar hide utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

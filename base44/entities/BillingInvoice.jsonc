@@ -1,0 +1,106 @@
+{
+  "name": "BillingInvoice",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "stripe_invoice_id": {
+      "type": "string"
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "invoice_number": {
+      "type": "string"
+    },
+    "plan_name": {
+      "type": "string"
+    },
+    "billing_interval": {
+      "type": "string"
+    },
+    "amount_cents": {
+      "type": "number"
+    },
+    "tax_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "total_cents": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "default": "usd"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "open",
+        "paid",
+        "void",
+        "uncollectible"
+      ],
+      "default": "open"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paid_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "invoice_url": {
+      "type": "string"
+    },
+    "invoice_pdf": {
+      "type": "string"
+    },
+    "payment_method_brand": {
+      "type": "string"
+    },
+    "payment_method_last4": {
+      "type": "string"
+    },
+    "billing_address": {
+      "type": "object"
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "amount_cents": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "user_id",
+    "stripe_invoice_id"
+  ]
+}

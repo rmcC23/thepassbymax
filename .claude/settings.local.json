@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(gh auth status 2>&1)",
+      "PowerShell(Get-Command gh -ErrorAction SilentlyContinue)",
+      "PowerShell(& \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" auth status 2>&1)",
+      "PowerShell($env:GH_TOKEN = \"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\"; & \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" api user --jq '.login' 2>&1)"
+    ]
+  }
+}

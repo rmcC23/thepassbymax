@@ -1,0 +1,54 @@
+{
+  "name": "OrderGuide",
+  "type": "object",
+  "properties": {
+    "item_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Produce",
+        "Meat & Poultry",
+        "Seafood",
+        "Dairy",
+        "Dry Goods",
+        "Beverages",
+        "Cleaning",
+        "Paper Goods",
+        "Other"
+      ]
+    },
+    "supplier": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "par_level": {
+      "type": "number"
+    },
+    "on_hand": {
+      "type": "number"
+    },
+    "order_quantity": {
+      "type": "number"
+    },
+    "unit_cost": {
+      "type": "number"
+    },
+    "last_ordered": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_ordered": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "item_name"
+  ]
+}

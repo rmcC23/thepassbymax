@@ -1,0 +1,48 @@
+{
+  "name": "AIConversation",
+  "properties": {
+    "channel": {
+      "default": "in_app_chat",
+      "enum": [
+        "in_app_chat",
+        "voice",
+        "sms",
+        "email"
+      ],
+      "type": "string"
+    },
+    "company_id": {
+      "description": "FK to Company",
+      "type": "string"
+    },
+    "is_archived": {
+      "default": false,
+      "type": "boolean"
+    },
+    "last_message_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "message_count": {
+      "default": 0,
+      "type": "number"
+    },
+    "started_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "summary": {
+      "description": "Rolling AI-generated summary of the conversation for quick context recall",
+      "type": "string"
+    },
+    "user_id": {
+      "description": "FK to User",
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "user_id"
+  ],
+  "type": "object"
+}

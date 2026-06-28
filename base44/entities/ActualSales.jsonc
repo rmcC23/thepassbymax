@@ -1,0 +1,65 @@
+{
+  "name": "ActualSales",
+  "type": "object",
+  "properties": {
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "week_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_sales": {
+      "type": "number"
+    },
+    "food_sales": {
+      "type": "number"
+    },
+    "beverage_sales": {
+      "type": "number"
+    },
+    "liquor_sales": {
+      "type": "number"
+    },
+    "other_sales": {
+      "type": "number"
+    },
+    "covers": {
+      "type": "number"
+    },
+    "avg_check": {
+      "type": "number"
+    },
+    "labor_cost_actual": {
+      "type": "number",
+      "description": "Actual labor pulled from time entries"
+    },
+    "labor_pct_actual": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "pos_import",
+        "api"
+      ],
+      "default": "manual"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "location_id",
+    "date",
+    "total_sales"
+  ]
+}

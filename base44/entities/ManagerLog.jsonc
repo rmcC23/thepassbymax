@@ -1,0 +1,119 @@
+{
+  "name": "ManagerLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "shift": {
+      "type": "string",
+      "enum": [
+        "AM",
+        "PM",
+        "overnight",
+        "full_day"
+      ],
+      "default": "AM"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string"
+    },
+    "author_id": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "shift_notes",
+        "sales",
+        "labor",
+        "guest_incident",
+        "equipment",
+        "staff_performance",
+        "maintenance",
+        "follow_up",
+        "handoff",
+        "general"
+      ],
+      "default": "general"
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "critical"
+      ],
+      "default": "normal"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "photo_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_pinned": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_resolved": {
+      "type": "boolean",
+      "default": false
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resolved_by_name": {
+      "type": "string"
+    },
+    "requires_followup": {
+      "type": "boolean",
+      "default": false
+    },
+    "followup_due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "followup_assigned_to": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sales_total": {
+      "type": "number"
+    },
+    "covers": {
+      "type": "number"
+    },
+    "labor_pct": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "date",
+    "category",
+    "body"
+  ]
+}

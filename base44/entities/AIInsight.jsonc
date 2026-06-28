@@ -1,0 +1,77 @@
+{
+  "name": "AIInsight",
+  "properties": {
+    "applied_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "applied_by": {
+      "type": "string"
+    },
+    "company_id": {
+      "description": "FK to Company",
+      "type": "string"
+    },
+    "confidence_score": {
+      "description": "0-100",
+      "type": "number"
+    },
+    "details": {
+      "description": "Structured context snapshot of inputs that produced this insight",
+      "type": "object"
+    },
+    "dismissed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "dismissed_by": {
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "insight_category": {
+      "default": "observation",
+      "enum": [
+        "observation",
+        "recommendation"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "applied",
+        "dismissed"
+      ],
+      "type": "string"
+    },
+    "subject_entity_id": {
+      "description": "FK to the subject entity record (polymorphic)",
+      "type": "string"
+    },
+    "subject_entity_type": {
+      "description": "Which domain entity this insight is about, e.g. ScheduleShift, Ingredient, Employee",
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "venue_id": {
+      "description": "FK to Venue, optional",
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "subject_entity_type",
+    "insight_category",
+    "title"
+  ],
+  "type": "object"
+}

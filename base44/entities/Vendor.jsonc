@@ -1,0 +1,69 @@
+{
+  "name": "Vendor",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Food",
+        "Beverage",
+        "Liquor",
+        "Supplies",
+        "Equipment",
+        "Linen",
+        "Cleaning",
+        "Technology",
+        "Other"
+      ]
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "payment_terms": {
+      "type": "string",
+      "enum": [
+        "Net 7",
+        "Net 14",
+        "Net 30",
+        "Net 60",
+        "COD",
+        "Credit Card",
+        "Other"
+      ]
+    },
+    "lead_time_days": {
+      "type": "number"
+    },
+    "order_days": {
+      "type": "string"
+    },
+    "account_number": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": "Ingredient",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Produce",
+        "Meat & Poultry",
+        "Seafood",
+        "Dairy",
+        "Grains & Pasta",
+        "Spices & Herbs",
+        "Oils & Vinegars",
+        "Canned Goods",
+        "Baking",
+        "Condiments",
+        "Other"
+      ]
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "kg",
+        "g",
+        "lb",
+        "oz",
+        "L",
+        "ml",
+        "cups",
+        "pieces",
+        "bunches",
+        "cans",
+        "bottles"
+      ]
+    },
+    "cost_per_unit": {
+      "type": "number"
+    },
+    "supplier": {
+      "type": "string"
+    },
+    "low_stock_threshold": {
+      "type": "number"
+    },
+    "in_stock": {
+      "type": "boolean"
+    },
+    "venue_id": {
+      "type": "string",
+      "description": "Reference to Venue"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "last_counted": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time this item was physically counted"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "ArcadeProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "xp": {
+      "type": "number",
+      "default": 0
+    },
+    "level": {
+      "type": "number",
+      "default": 1
+    },
+    "streak": {
+      "type": "number",
+      "default": 0
+    },
+    "longest_streak": {
+      "type": "number",
+      "default": 0
+    },
+    "last_played_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_spin_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_correct": {
+      "type": "number",
+      "default": 0
+    },
+    "total_played": {
+      "type": "number",
+      "default": 0
+    },
+    "unlocked_avatars": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "neo"
+      ]
+    },
+    "unlocked_badges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "active_title": {
+      "type": "string",
+      "default": "Rookie"
+    },
+    "active_badge": {
+      "type": "string"
+    },
+    "nameplate": {
+      "type": "string",
+      "default": "default"
+    },
+    "raffle_entries": {
+      "type": "number",
+      "default": 0
+    },
+    "tile_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ordered list of tile IDs representing the user's saved dashboard layout",
+      "default": []
+    }
+  },
+  "required": [
+    "user_id",
+    "user_name"
+  ]
+}

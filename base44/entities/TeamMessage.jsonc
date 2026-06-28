@@ -1,0 +1,18 @@
+{
+  "name": "TeamMessage",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "sender_avatar": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "content"
+  ]
+}

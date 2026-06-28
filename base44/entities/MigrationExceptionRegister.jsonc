@@ -1,0 +1,150 @@
+{
+  "name": "MigrationExceptionRegister",
+  "type": "object",
+  "properties": {
+    "source_entity_type": {
+      "type": "string",
+      "description": "e.g. ScheduleShift"
+    },
+    "source_record_id": {
+      "type": "string"
+    },
+    "exception_type": {
+      "type": "string",
+      "enum": [
+        "missing_position",
+        "invalid_position_value",
+        "missing_department",
+        "employee_collision",
+        "employee_no_match",
+        "missing_hourly_rate",
+        "ambiguous_department_name",
+        "other"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "detected_during": {
+      "type": "string",
+      "description": "Which migration phase/step found this, e.g. 'Phase 2B Step 4'"
+    },
+    "migration_batch": {
+      "type": "string",
+      "description": "Migration batch identifier"
+    },
+    "affected_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Which fields are affected by this exception"
+    },
+    "original_value": {
+      "type": "string",
+      "description": "Original detected value \u2014 never overwritten"
+    },
+    "recommended_resolution": {
+      "type": "string",
+      "description": "System-suggested fix"
+    },
+    "resolution_status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in_review",
+        "resolved",
+        "wont_fix"
+      ],
+      "default": "open"
+    },
+    "resolution_notes": {
+      "type": "string"
+    },
+    "resolution_method": {
+      "type": "string",
+      "enum": [
+        "manual_correction",
+        "mapping",
+        "skip",
+        "wont_fix"
+      ],
+      "description": "How the exception was resolved"
+    },
+    "corrected_value": {
+      "type": "string",
+      "description": "The approved corrected value"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Who approved the resolution"
+    },
+    "approved_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "date_resolved": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validation_result": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "pending"
+      ],
+      "description": "Result of post-approval validation"
+    },
+    "validation_errors": {
+      "type": "string",
+      "description": "JSON string of validation error details if validation failed"
+    },
+    "audit_trail": {
+      "type": "array",
+      "description": "Permanent audit history \u2014 never deleted",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "previous_value": {
+            "type": "string"
+          },
+          "new_value": {
+            "type": "string"
+          },
+          "approved_by": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "validation_result": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "source_entity_type",
+    "source_record_id",
+    "exception_type",
+    "severity"
+  ]
+}

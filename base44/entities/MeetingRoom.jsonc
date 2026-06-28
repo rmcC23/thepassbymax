@@ -1,0 +1,45 @@
+{
+  "name": "MeetingRoom",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Room / meeting name"
+    },
+    "description": {
+      "type": "string"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "daily_room_name": {
+      "type": "string",
+      "description": "Daily.co room name slug"
+    },
+    "daily_room_url": {
+      "type": "string",
+      "description": "Full Daily.co room URL"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "ended"
+      ],
+      "default": "active"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "scheduled_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

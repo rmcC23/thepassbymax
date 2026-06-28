@@ -1,0 +1,38 @@
+{
+  "name": "MigrationLock",
+  "properties": {
+    "expires_at": {
+      "description": "Locks past this time are considered stale and must be treated as releasable, not as still-active, by anything checking lock status.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "locked_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "locked_by": {
+      "description": "Identifier of the process/session that acquired this lock",
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "default": "locked",
+      "enum": [
+        "locked",
+        "released"
+      ],
+      "type": "string"
+    },
+    "step_key": {
+      "description": "Must match exactly one active (status=locked, not expired) row at a time -- enforced procedurally by checking before acquiring, not by a database constraint.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "step_key",
+    "status"
+  ],
+  "type": "object"
+}

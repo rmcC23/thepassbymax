@@ -1,0 +1,71 @@
+{
+  "name": "Company",
+  "properties": {
+    "brand_name": {
+      "description": "Display brand name, if different from legal company name",
+      "type": "string"
+    },
+    "company_type": {
+      "default": "independent",
+      "enum": [
+        "independent",
+        "multi_unit",
+        "franchise",
+        "enterprise"
+      ],
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "default_currency": {
+      "default": "usd",
+      "type": "string"
+    },
+    "default_timezone": {
+      "description": "IANA timezone, e.g. America/New_York",
+      "type": "string"
+    },
+    "is_active": {
+      "default": true,
+      "type": "boolean"
+    },
+    "name": {
+      "description": "Legal or display name of the company",
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "parent_company_id": {
+      "description": "Self-referencing FK to parent Company, for franchise/multi-brand hierarchies. Null = top-level company",
+      "type": "string"
+    },
+    "primary_contact_user_id": {
+      "description": "FK to User - primary billing/admin contact",
+      "type": "string"
+    },
+    "slug": {
+      "description": "URL-safe identifier",
+      "type": "string"
+    },
+    "status": {
+      "default": "trial",
+      "enum": [
+        "trial",
+        "active",
+        "suspended",
+        "churned"
+      ],
+      "type": "string"
+    },
+    "subscription_id": {
+      "description": "FK to Subscription",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

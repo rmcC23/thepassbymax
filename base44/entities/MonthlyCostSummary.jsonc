@@ -1,0 +1,34 @@
+{
+  "name": "MonthlyCostSummary",
+  "type": "object",
+  "properties": {
+    "month_label": {
+      "type": "string"
+    },
+    "month_key": {
+      "type": "string"
+    },
+    "total_labor_cost": {
+      "type": "number"
+    },
+    "total_invoice_cost": {
+      "type": "number"
+    },
+    "labor_pct_of_invoices": {
+      "type": "number"
+    },
+    "entry_count": {
+      "type": "number"
+    },
+    "invoice_count": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "month_label",
+    "month_key"
+  ]
+}

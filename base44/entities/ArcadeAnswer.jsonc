@@ -1,0 +1,27 @@
+{
+  "name": "ArcadeAnswer",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "challenge_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "selected_index": {
+      "type": "number"
+    },
+    "is_correct": {
+      "type": "boolean"
+    },
+    "xp_earned": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "user_id",
+    "challenge_date"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Schedule",
+  "type": "object",
+  "properties": {
+    "employee_name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string"
+    },
+    "end_time": {
+      "type": "string"
+    },
+    "hourly_rate": {
+      "type": "number"
+    },
+    "week_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_archived": {
+      "type": "boolean"
+    },
+    "projected_sales": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "employee_name",
+    "date"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "UserPreference",
+  "properties": {
+    "avatar_url": {
+      "type": "string"
+    },
+    "last_briefing_date": {
+      "format": "date",
+      "type": "string"
+    },
+    "max_avatar": {
+      "default": "enterprise",
+      "enum": [
+        "enterprise",
+        "neo",
+        "command",
+        "vision",
+        "chef",
+        "analyst",
+        "phantom",
+        "nexus",
+        "hospitality",
+        "pulse",
+        "titan",
+        "maestro",
+        "forge"
+      ],
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "user_id": {
+      "description": "FK to User, one-to-one",
+      "type": "string"
+    },
+    "voice_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "voice_preference": {
+      "default": "max_core",
+      "enum": [
+        "max_core",
+        "max_executive",
+        "max_friendly",
+        "max_concierge",
+        "max_modern"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "BudgetTarget",
+  "type": "object",
+  "properties": {
+    "month_key": {
+      "type": "string",
+      "description": "YYYY-MM"
+    },
+    "month_label": {
+      "type": "string"
+    },
+    "venue_id": {
+      "type": "string"
+    },
+    "venue_name": {
+      "type": "string"
+    },
+    "food_cost_budget": {
+      "type": "number"
+    },
+    "liquor_cost_budget": {
+      "type": "number"
+    },
+    "labor_cost_budget": {
+      "type": "number"
+    },
+    "supplies_budget": {
+      "type": "number"
+    },
+    "other_budget": {
+      "type": "number"
+    },
+    "target_revenue": {
+      "type": "number"
+    },
+    "target_food_cost_pct": {
+      "type": "number"
+    },
+    "target_labor_cost_pct": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "month_key",
+    "month_label"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "MigrationLog",
+  "properties": {
+    "level": {
+      "default": "info",
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "type": "string"
+    },
+    "logged_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "migration_step": {
+      "description": "step_key this log line belongs to",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "dry_run",
+        "execute",
+        "rollback"
+      ],
+      "type": "string"
+    },
+    "record_id": {
+      "description": "Optional -- the specific source or destination record this line concerns",
+      "type": "string"
+    },
+    "record_type": {
+      "description": "Optional -- which entity record_id refers to",
+      "type": "string"
+    }
+  },
+  "required": [
+    "migration_step",
+    "mode",
+    "message"
+  ],
+  "type": "object"
+}

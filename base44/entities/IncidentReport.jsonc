@@ -1,0 +1,75 @@
+{
+  "name": "IncidentReport",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Employee Injury",
+        "Guest Injury",
+        "Property Damage",
+        "Health Code Violation",
+        "Near Miss",
+        "Theft",
+        "Altercation",
+        "Food Safety",
+        "Other"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "Minor",
+        "Moderate",
+        "Serious",
+        "Critical"
+      ]
+    },
+    "location": {
+      "type": "string"
+    },
+    "involved_parties": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "immediate_action": {
+      "type": "string"
+    },
+    "reported_by": {
+      "type": "string"
+    },
+    "witnesses": {
+      "type": "string"
+    },
+    "follow_up_required": {
+      "type": "boolean"
+    },
+    "follow_up_notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Open",
+        "Under Review",
+        "Resolved",
+        "Closed"
+      ]
+    }
+  },
+  "required": [
+    "date",
+    "type",
+    "description",
+    "reported_by"
+  ]
+}

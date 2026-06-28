@@ -1,0 +1,63 @@
+{
+  "name": "CostSheetBudget",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "e.g. 'Default' or venue name"
+    },
+    "revenue_label": {
+      "type": "string",
+      "default": "Total Revenue"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Each cost line with a budget % target",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Food Cost",
+              "Labor",
+              "Beverage",
+              "Operating",
+              "Other"
+            ]
+          },
+          "budget_pct": {
+            "type": "number",
+            "description": "Target % of revenue"
+          },
+          "auto_populate": {
+            "type": "string",
+            "enum": [
+              "none",
+              "scheduled_labor",
+              "actual_labor",
+              "food_cost_invoices",
+              "liquor_cost_invoices"
+            ],
+            "default": "none"
+          },
+          "order": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "label"
+  ]
+}

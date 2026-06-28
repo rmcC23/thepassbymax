@@ -1,0 +1,106 @@
+{
+  "name": "ChecklistTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "checklist_type": {
+      "type": "string",
+      "enum": [
+        "opening",
+        "closing",
+        "line_check",
+        "cleaning",
+        "recurring",
+        "custom"
+      ],
+      "default": "opening"
+    },
+    "department": {
+      "type": "string"
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assigned_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assigned_employee_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "requires_photo": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "per_shift",
+        "custom"
+      ],
+      "default": "daily"
+    },
+    "days_of_week": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "0=Sun, 6=Sat"
+    },
+    "shift": {
+      "type": "string",
+      "enum": [
+        "AM",
+        "PM",
+        "any"
+      ],
+      "default": "any"
+    },
+    "due_time": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "checklist_type"
+  ]
+}

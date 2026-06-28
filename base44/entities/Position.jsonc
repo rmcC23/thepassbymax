@@ -1,0 +1,53 @@
+{
+  "name": "Position",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "e.g. Line Cook, Server, Bartender"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "department_name": {
+      "type": "string"
+    },
+    "location_id": {
+      "type": "string",
+      "description": "Null = applies to all locations"
+    },
+    "color": {
+      "type": "string",
+      "description": "Hex color for shift cards"
+    },
+    "default_hourly_rate": {
+      "type": "number"
+    },
+    "min_staff_per_shift": {
+      "type": "number",
+      "default": 1
+    },
+    "requires_certification": {
+      "type": "boolean",
+      "default": false
+    },
+    "certification_name": {
+      "type": "string"
+    },
+    "is_tipped": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "department_id"
+  ]
+}

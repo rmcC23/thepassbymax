@@ -1,0 +1,44 @@
+{
+  "name": "PrepList",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "guest_count": {
+      "type": "number"
+    },
+    "meal_type": {
+      "type": "string",
+      "enum": [
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Banquet",
+        "Buffet",
+        "A La Carte"
+      ]
+    },
+    "items": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Active",
+        "Completed"
+      ]
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "ShiftTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "e.g. 'Morning Line Cook', 'Closing Server'"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "department_name": {
+      "type": "string"
+    },
+    "position_id": {
+      "type": "string"
+    },
+    "position_name": {
+      "type": "string"
+    },
+    "days_of_week": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "description": "0=Sun, 6=Sat"
+      },
+      "description": "Which days this template applies"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "break_minutes": {
+      "type": "number",
+      "default": 30
+    },
+    "default_hourly_rate": {
+      "type": "number"
+    },
+    "min_staff": {
+      "type": "number",
+      "default": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "start_time",
+    "end_time"
+  ]
+}

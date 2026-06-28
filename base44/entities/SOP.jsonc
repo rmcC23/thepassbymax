@@ -1,0 +1,123 @@
+{
+  "name": "SOP",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "description": "Short code e.g. FOH-001"
+    },
+    "department_id": {
+      "type": "string"
+    },
+    "department_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "opening",
+        "closing",
+        "cleaning",
+        "food_safety",
+        "service",
+        "equipment",
+        "recipes",
+        "hr",
+        "emergency",
+        "other"
+      ],
+      "default": "other"
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Empty = all locations"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "content": {
+      "type": "string",
+      "description": "Rich text / markdown body"
+    },
+    "version": {
+      "type": "number",
+      "default": 1
+    },
+    "version_notes": {
+      "type": "string"
+    },
+    "file_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "photo_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_acknowledgement": {
+      "type": "boolean",
+      "default": false
+    },
+    "requires_quiz": {
+      "type": "boolean",
+      "default": false
+    },
+    "linked_training_lesson_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "author_id": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "last_reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_interval_days": {
+      "type": "number",
+      "default": 90
+    },
+    "is_location_variant": {
+      "type": "boolean",
+      "default": false
+    },
+    "parent_sop_id": {
+      "type": "string",
+      "description": "If this is a location-specific variant"
+    },
+    "estimated_minutes": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

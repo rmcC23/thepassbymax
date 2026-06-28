@@ -1,0 +1,110 @@
+{
+  "name": "MeetingRecurrence",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "organizer_id": {
+      "type": "string"
+    },
+    "organizer_name": {
+      "type": "string"
+    },
+    "location_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "company",
+        "region",
+        "venue",
+        "department"
+      ]
+    },
+    "invited_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "invited_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "biweekly",
+        "monthly"
+      ],
+      "default": "weekly"
+    },
+    "days_of_week": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "0=Sun, 6=Sat"
+    },
+    "day_of_month": {
+      "type": "number"
+    },
+    "time_of_day": {
+      "type": "string",
+      "description": "HH:MM local time"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 30
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/New_York"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Null = indefinite"
+    },
+    "max_occurrences": {
+      "type": "number"
+    },
+    "occurrences_created": {
+      "type": "number",
+      "default": 0
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "next_occurrence": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_created_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "title",
+    "frequency",
+    "time_of_day"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "TempEquipment",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "e.g. Walk-in #1, Lowboy Cooler"
+    },
+    "unit_type": {
+      "type": "string",
+      "enum": [
+        "Walk-in Cooler",
+        "Walk-in Freezer",
+        "Reach-in Cooler",
+        "Reach-in Freezer",
+        "Line Cooler",
+        "Hot Hold",
+        "Other"
+      ]
+    },
+    "min_safe": {
+      "type": "number"
+    },
+    "max_safe": {
+      "type": "number"
+    },
+    "am_time": {
+      "type": "string",
+      "description": "HH:MM for AM check"
+    },
+    "pm_time": {
+      "type": "string",
+      "description": "HH:MM for PM check"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "unit_type"
+  ]
+}

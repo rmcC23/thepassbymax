@@ -1,0 +1,117 @@
+{
+  "name": "PayrollRun",
+  "type": "object",
+  "properties": {
+    "pay_period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "pay_period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "pay_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "In Review",
+        "Approved",
+        "Processed",
+        "Voided"
+      ],
+      "default": "Draft"
+    },
+    "total_gross": {
+      "type": "number"
+    },
+    "total_taxes": {
+      "type": "number"
+    },
+    "total_deductions": {
+      "type": "number"
+    },
+    "total_net": {
+      "type": "number"
+    },
+    "employee_count": {
+      "type": "number"
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "employee_name": {
+            "type": "string"
+          },
+          "employee_id": {
+            "type": "string"
+          },
+          "regular_hours": {
+            "type": "number"
+          },
+          "overtime_hours": {
+            "type": "number"
+          },
+          "regular_pay": {
+            "type": "number"
+          },
+          "overtime_pay": {
+            "type": "number"
+          },
+          "tips": {
+            "type": "number"
+          },
+          "pto_hours": {
+            "type": "number"
+          },
+          "garnishments": {
+            "type": "number"
+          },
+          "workers_comp": {
+            "type": "number"
+          },
+          "tax_federal": {
+            "type": "number"
+          },
+          "tax_state": {
+            "type": "number"
+          },
+          "tax_fica": {
+            "type": "number"
+          },
+          "other_deductions": {
+            "type": "number"
+          },
+          "gross_pay": {
+            "type": "number"
+          },
+          "net_pay": {
+            "type": "number"
+          },
+          "payment_method": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "processed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "pay_period_start",
+    "pay_period_end"
+  ]
+}

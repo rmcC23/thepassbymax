@@ -1,0 +1,75 @@
+{
+  "name": "TrainingLesson",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "FOH",
+        "BOH",
+        "Bar",
+        "Management",
+        "All"
+      ]
+    },
+    "position": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "lesson_type": {
+      "type": "string",
+      "enum": [
+        "Reading",
+        "Quiz",
+        "Roleplay",
+        "Video",
+        "Checklist"
+      ]
+    },
+    "quiz_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "correct": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "pass_score": {
+      "type": "number"
+    },
+    "order": {
+      "type": "number"
+    },
+    "is_published": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "title",
+    "department",
+    "lesson_type"
+  ]
+}
